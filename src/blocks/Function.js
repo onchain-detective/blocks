@@ -1,5 +1,12 @@
 exports.default = {
     inputs: [{
+        key: 'name',
+        type: 'Identifier',
+    }, {
+        key: 'params',
+        type: 'Param',
+        multi: true,
+    }, {
         key: 'body',
         type: 'Effect',
     }, {
@@ -15,12 +22,8 @@ exports.default = {
         type: 'Member',
         compile,
     }],
-    controls: [{
-        key: 'name',
-        type: 'Identifier',
-    }],
 };
 
-function compile({name, body}) {
-    return `func${name ? ' ' + name : ''}() {${body}}`;
+function compile({name, params, returnType, body}) {
+    return `func${name ? ' ' + name : ''}(${params.join(', ')})${returnType !== 'Void' ? ' ' + returnType : ''} {${body}}`;
 }
