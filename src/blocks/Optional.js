@@ -16,7 +16,7 @@ const block = {
             return optionalType.of(input);
         },
         toMotoko({input}) {
-            return `?${input}`;
+            return `(?${input})`;
         },
     }],
 };
