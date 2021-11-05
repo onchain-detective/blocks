@@ -2,26 +2,27 @@ import {typeCategory} from '../block-categories/categories';
 import {tupleType, typeType, valueType} from '../block-types/types';
 
 const block = {
-    title: 'Tuple Type',
+    title: 'Pair of Types',
     category: typeCategory,
     topRight: 'value',
     computeTitle(node, editor) {
-        let type = editor.compilers.type.getOutput(node, 'value');
-        if(!type) {
-            return;
-        }
-        return editor.compilers.motoko.getTypeString(type);
+        let type = editor.compilers.type.getOutput(node, 'value');//?.generics[0];
+        return type && editor.compilers.motoko.getTypeString(type);
     },
     inputs: [{
-        key: 'types',
+        key: 'left',
+        title: 'a',
         type: typeType.of(valueType),
-        multi: true,
+    }, {
+        key: 'right',
+        title: 'b',
+        type: typeType.of(valueType),
     }],
     outputs: [{
         key: 'value',
-        type: typeType.of(tupleType),
-        inferType({types}) {
-            return typeType.of(tupleType.of(...types.map(t => t.generics[0]))); // Unwrap Type<?> inputs
+        type: typeType.of(tupleType.of(valueType, valueType)),
+        inferType({left, right}) {
+            return /*typeType.of(*/tupleType.of(left, right)/*)*/;
         },
     }],
 };
