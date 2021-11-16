@@ -7,6 +7,7 @@ const block = statementBlock({
     title: 'Put (Array)',
     category: collectionCategory,
     icon: stateWriteIcon,
+    // deprecated: true,
     inputs: [{
         key: 'array',
         title: 'Array (mutable)',
