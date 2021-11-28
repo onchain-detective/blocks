@@ -1,4 +1,4 @@
-import {actorType, identifierType, memberType} from '../block-types/types';
+import {containerType, identifierType, memberType} from '../block-types/types';
 import {actorCategory} from '../block-categories/categories';
 
 const block = {
@@ -22,7 +22,7 @@ const block = {
     }],
     outputs: [{
         key: 'actor',
-        type: actorType,
+        type: containerType,
         toMotoko({name, members}) {
             return `actor${name ? ' ' + name : ''} { ${members.join(' ')} };`;
         },
