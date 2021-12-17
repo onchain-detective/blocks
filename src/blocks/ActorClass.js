@@ -1,4 +1,4 @@
-import {containerType, identifierType, memberType, paramType, principalType} from '../block-types/types';
+import {identifierType, memberType, paramType, principalType} from '../block-types/types';
 import {actorCategory} from '../block-categories/categories';
 import nodeIdentifierRef from '../compilers/utils/nodeIdentifierRef';
 import {formatMembers, formatParentheses, formatStatementBlock} from '../editor/format/formatHelpers';
@@ -9,9 +9,10 @@ let thisName = 'this';
 const block = {
     info: 'An object-oriented class of actors',
     category: actorCategory,
-    topLeft: 'actor',
+    topLeft: 'parent',
     topRight: 'members',
     // global: true,
+    hidden: true,///
     computeTitle(node, editor) {
         let {name, params} = editor.compilers.motoko.getInputArgs(node);
         if(!name) {
@@ -33,8 +34,8 @@ const block = {
         multi: true,
     }],
     outputs: [{
-        key: 'actor',
-        type: containerType,
+        key: 'parent',
+        type: memberType,
         toMotoko({name, params, members}, node, compiler) {
             let hasCaller = node.outputs.get('caller').connections.length;
 

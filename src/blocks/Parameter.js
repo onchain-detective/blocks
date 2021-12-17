@@ -24,7 +24,6 @@ const block = {
         key: 'param',
         type: paramType,
         toMotoko({name, type}, node, compiler) {
-            // console.log(type)//
             let typeString = compiler.getTypeString(type) || 'Any';
             return `${name} : ${typeString}`;
         },
