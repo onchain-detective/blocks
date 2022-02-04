@@ -3,8 +3,10 @@ import {FOR_CUSTOM_LOGIC, FOR_STORING_DATA} from '../editor/useCases';
 import {referenceCategory} from '../block-categories/categories';
 
 const block = {
+    title: 'Value',
     info: 'Convert a code reference to a typed value',
     category: referenceCategory,
+    icon: referenceCategory.data.icon,
     useCases: [FOR_CUSTOM_LOGIC, FOR_STORING_DATA],
     topLeft: 'reference',
     topRight: 'value',
